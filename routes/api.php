@@ -9,3 +9,4 @@ Route::get('/user', function (Request $request) {
 
 Route::post('/users', [\App\Http\Controllers\Api\UserController::class, 'register']);
 Route::post('/login', [\App\Http\Controllers\Api\UserController::class, 'login']);
+Route::get('/current', [\App\Http\Controllers\Api\UserController::class, 'current']);

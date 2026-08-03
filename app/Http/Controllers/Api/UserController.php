@@ -46,4 +46,21 @@ class UserController extends Controller
             ], 401);
         }
     }
+
+    public function current(Request $request)
+    {
+        try {
+            $token = $request->bearerToken();
+            $user = $this->userService->getCurrentUser($token);
+
+            return response()->json([
+                'data' => $user
+            ], 200);
+        } catch (Exception $e) {
+            return response()->json([
+                'ERROR' => 'Unauthorized',
+                'message' => $e->getMessage()
+            ], 401);
+        }
+    }
 }
