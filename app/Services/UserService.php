@@ -69,4 +69,37 @@ class UserService
 
         return $token;
     }
+
+    /**
+     * Get current logged-in user by session token.
+     *
+     * @param string|null $token
+     * @return array
+     * @throws Exception
+     */
+    public function getCurrentUser(?string $token)
+    {
+        if (empty($token)) {
+            throw new Exception("Token tidak valid");
+        }
+
+        $session = UserSession::where('token', $token)->first();
+
+        if (!$session) {
+            throw new Exception("Token tidak valid");
+        }
+
+        $user = User::find($session->user_id);
+
+        if (!$user) {
+            throw new Exception("Token tidak valid");
+        }
+
+        return [
+            'id' => $user->id,
+            'username' => $user->name,
+            'email' => $user->email,
+            'created_at' => $user->created_at,
+        ];
+    }
 }
