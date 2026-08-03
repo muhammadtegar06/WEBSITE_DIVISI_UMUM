@@ -63,4 +63,21 @@ class UserController extends Controller
             ], 401);
         }
     }
+
+    public function logout(Request $request)
+    {
+        try {
+            $token = $request->bearerToken();
+            $this->userService->logoutUser($token);
+
+            return response()->json([
+                'data' => 'OK'
+            ], 200);
+        } catch (Exception $e) {
+            return response()->json([
+                'ERROR' => 'Unauthorized',
+                'message' => $e->getMessage()
+            ], 401);
+        }
+    }
 }
