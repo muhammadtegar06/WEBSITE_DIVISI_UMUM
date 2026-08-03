@@ -6,8 +6,8 @@ use Inertia\Inertia;
 use Illuminate\Foundation\Application;
 
 Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
+    return redirect('/login');
 });
+
+Route::inertia('/login', 'Auth/Login')->name('login');
+Route::inertia('/perjadin', 'Perjadin/Index')->name('perjadin');
