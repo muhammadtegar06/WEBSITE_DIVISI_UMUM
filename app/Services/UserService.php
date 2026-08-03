@@ -102,4 +102,28 @@ class UserService
             'created_at' => $user->created_at,
         ];
     }
+
+    /**
+     * Logout user by deleting their session token.
+     *
+     * @param string|null $token
+     * @return bool
+     * @throws Exception
+     */
+    public function logoutUser(?string $token)
+    {
+        if (empty($token)) {
+            throw new Exception("Token tidak valid");
+        }
+
+        $session = UserSession::where('token', $token)->first();
+
+        if (!$session) {
+            throw new Exception("Token tidak valid");
+        }
+
+        $session->delete();
+
+        return true;
+    }
 }
