@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Models\User;
+use App\Models\UserSession;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Exception;
 
 class UserService
@@ -37,5 +39,34 @@ class UserService
         ]);
 
         return $user;
+    }
+
+    /**
+     * Login user.
+     *
+     * @param array $data
+     * @return string Token UUID
+     * @throws Exception
+     */
+    public function loginUser(array $data)
+    {
+        if (empty($data['email']) || empty($data['password'])) {
+            throw new Exception("email atau password salah");
+        }
+
+        $user = User::where('email', $data['email'])->first();
+
+        if (!$user || !Hash::check($data['password'], $user->password)) {
+            throw new Exception("email atau password salah");
+        }
+
+        $token = Str::uuid()->toString();
+
+        UserSession::create([
+            'token' => $token,
+            'user_id' => $user->id,
+        ]);
+
+        return $token;
     }
 }
