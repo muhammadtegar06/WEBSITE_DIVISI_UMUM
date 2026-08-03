@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Head, router } from '@inertiajs/react';
 import GuestLayout from '../../Layouts/GuestLayout';
 import Card from '../../Components/UI/Card';
@@ -17,6 +17,12 @@ export default function Login() {
     const [errors, setErrors] = useState({});
     const [processing, setProcessing] = useState(false);
     const [toast, setToast] = useState(null);
+
+    useEffect(() => {
+        if (localStorage.getItem('token')) {
+            router.visit('/perjadin');
+        }
+    }, []);
 
     const submit = async (e) => {
         e.preventDefault();
@@ -40,7 +46,9 @@ export default function Login() {
         } catch (error) {
             setProcessing(false);
             if (error.response && error.response.status === 401) {
-                setToast({ message: error.response.data.data || "Email atau password salah", type: 'error' });
+                const errorMessage = error.response.data.data || "Email atau password salah";
+                setToast({ message: errorMessage, type: 'error' });
+                setErrors({ email: errorMessage, password: ' ' }); // Spasi agar field password ikut ber-border merah
             } else {
                 setToast({ message: "Terjadi kesalahan koneksi.", type: 'error' });
             }

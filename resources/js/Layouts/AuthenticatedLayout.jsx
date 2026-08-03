@@ -10,6 +10,12 @@ export default function AuthenticatedLayout({ title = 'Dashboard', children }) {
     const [toast, setToast] = useState(null);
 
     useEffect(() => {
+        const token = localStorage.getItem('token');
+        if (!token) {
+            router.visit('/login');
+            return;
+        }
+
         // Fetch current user on mount
         const fetchUser = async () => {
             try {
@@ -18,6 +24,7 @@ export default function AuthenticatedLayout({ title = 'Dashboard', children }) {
             } catch (error) {
                 // Interceptor in api.js handles 401 redirect
                 console.error("Failed to fetch user", error);
+                setToast({ message: "Gagal memuat profil pengguna. Periksa koneksi Anda.", type: 'error' });
             }
         };
         fetchUser();
@@ -82,7 +89,7 @@ export default function AuthenticatedLayout({ title = 'Dashboard', children }) {
             `}>
                 <div className="flex items-center justify-between h-16 px-6 bg-[#006670]/30">
                     <span className="text-lg font-bold tracking-wider">DIVISI UMUM PTPN IV</span>
-                    <button className="lg:hidden p-1 text-teal-100 hover:text-white" onClick={() => setIsSidebarOpen(false)}>
+                    <button className="lg:hidden p-1 text-teal-100 hover:text-white" onClick={() => setIsSidebarOpen(false)} aria-label="Tutup menu navigasi">
                         <X className="w-6 h-6" />
                     </button>
                 </div>
@@ -121,6 +128,7 @@ export default function AuthenticatedLayout({ title = 'Dashboard', children }) {
                         <button 
                             className="lg:hidden p-2 -ml-2 mr-4 text-gray-500 hover:bg-gray-100 rounded-lg"
                             onClick={() => setIsSidebarOpen(true)}
+                            aria-label="Buka menu navigasi"
                         >
                             <Menu className="w-6 h-6" />
                         </button>
@@ -136,7 +144,7 @@ export default function AuthenticatedLayout({ title = 'Dashboard', children }) {
                     </div>
 
                     <div className="flex items-center space-x-4">
-                        <button className="relative p-2 text-gray-500 hover:bg-gray-100 rounded-full transition-colors">
+                        <button className="relative p-2 text-gray-500 hover:bg-gray-100 rounded-full transition-colors" aria-label="Notifikasi">
                             <Bell className="w-5 h-5" />
                             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
                         </button>
@@ -159,6 +167,7 @@ export default function AuthenticatedLayout({ title = 'Dashboard', children }) {
                             <button 
                                 onClick={handleLogout}
                                 className="p-2 ml-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors title='Logout'"
+                                aria-label="Logout"
                             >
                                 <LogOut className="w-5 h-5" />
                             </button>
