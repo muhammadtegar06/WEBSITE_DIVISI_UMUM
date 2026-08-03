@@ -32,4 +32,18 @@ class UserController extends Controller
             ], 400); // 400 Bad Request
         }
     }
+    public function login(Request $request)
+    {
+        try {
+            $token = $this->userService->loginUser($request->all());
+            
+            return response()->json([
+                'data' => $token
+            ], 200);
+        } catch (Exception $e) {
+            return response()->json([
+                'data' => $e->getMessage()
+            ], 401);
+        }
+    }
 }
